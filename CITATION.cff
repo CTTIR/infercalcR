@@ -6,6 +6,12 @@ authors:
 - family-names: 'Heller'
   given-names: 'R.'
   affiliation: Ulm University
+- family-names: Rembe
+  given-names: Julian-Dario
+- family-names: Anderson
+  given-names: Lars
+- family-names: Kästner
+  given-names: Anika
 version: 0.1.0
 doi: 10.5281/zenodo.24426378
 repository-code: https://github.com/CTTIR/infercalcR
