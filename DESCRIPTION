@@ -3,7 +3,8 @@ Type: Package
 Title: Statistical Inference and Diagnostic Calculations
 Version: 0.1.0
 Authors@R: c(
-    person("R.", "Heller", , "raban.heller@uni-ulm.de", role = c("aut", "cre", "cph")),
+    person("R.", "Heller", , "raban.heller@uni-ulm.de", role = c("aut", "cre", "cph"),
+      comment = c(affiliation = "Ulm University; Technische Universität Berlin; Charité – Universitätsmedizin Berlin")),
     person("Julian-Dario", "Rembe", role = "aut"),
     person("Lars", "Anderson", role = "aut"),
     person("Anika", "Kästner", role = "aut")
