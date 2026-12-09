@@ -4,7 +4,7 @@ Title: Statistical Inference and Diagnostic Calculations
 Version: 0.1.0
 Authors@R: person("R.", "Heller", , "raban.heller@uni-ulm.de",
     role = c("aut", "cre", "cph"),
-      comment = c(affiliation = "Ulm University; Technische Universität Berlin; Charité – Universitätsmedizin Berlin"))
+      comment = c(affiliation = "Ulm University"))
 Description: Provides explicit statistical procedures, descriptive
     summaries, diagnostic calculations and a common result contract. Each
     procedure is chosen through an explicit method specification rather
