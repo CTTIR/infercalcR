@@ -168,6 +168,18 @@
  .port_equal(n$diagnostics,warnings,paste(id,'runtime-native diagnostics'))
 }
 .port_native <- function(n,baseline,id,args) {
+ if(id=='fisher_exact_2x2'){
+  # R 4.7 tightens fisher.test() root convergence (PR#19293). Keep the
+  # frozen p-value and inputs, but verify the improved estimate and interval
+  # against the current runtime at the original strict tolerance.
+  alternative<-baseline$alternative
+  level<-baseline$confidence_level
+  reference<-stats::fisher.test(args$table,alternative=alternative,conf.level=level,or=1)
+  .port_equal(n$conditional_odds_ratio,unname(reference$estimate),paste(id,'runtime-native odds ratio'))
+  .port_equal(n$confidence_interval,as.numeric(reference$conf.int),paste(id,'runtime-native interval'))
+  baseline$conditional_odds_ratio<-n$conditional_odds_ratio
+  baseline$confidence_interval<-n$confidence_interval
+ }
  if(id=='cluster_hierarchical_ward'){
   .port_equal(.port_clades(n$fit$tree),.port_clades(baseline$fit$tree),paste(id,'clades and heights'))
   .port_delta(as.matrix(stats::cophenetic(n$fit$tree)),as.matrix(stats::cophenetic(baseline$fit$tree)),paste(id,'cophenetic distances'))

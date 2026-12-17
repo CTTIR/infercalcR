@@ -37,7 +37,12 @@
     fit <- tryCatch(withCallingHandlers(geepack::geeglm(y ~ group_numeric, id = cluster, data = d, family = stats::binomial(), 
         corstr = "exchangeable", std.err = "san.se", scale.fix = TRUE, na.action = stats::na.fail, control = geepack::geese.control(epsilon = 1e-10, 
             maxit = 100)), warning = function(w) {
-        alerts <<- c(alerts, conditionMessage(w))
+        # Older geepack versions use bare names in model.extract(); R 4.7
+        # deprecates that spelling without changing the fitted model.
+        backend_notice <- inherits(w, "deprecatedWarning") &&
+            identical(w$old, "passing a bare name as 'component' to model.extract()") &&
+            w$new %in% c('the string "id"', 'the string "waves"')
+        if (!backend_notice) alerts <<- c(alerts, conditionMessage(w))
         invokeRestart("muffleWarning")
     }), error = function(e) e)
     if (inherits(fit, "error")) 

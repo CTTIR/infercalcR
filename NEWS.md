@@ -1,5 +1,13 @@
 # infercalcR 0.1.0
 
+* Logistic GEE models recognize R 4.7's two known `model.extract()`
+  deprecation notices from older 'geepack' releases. Numerical warnings,
+  convergence failures and correlation boundaries still prevent inference.
+
+* Numerical regression checks accommodate the improved Fisher exact-test
+  estimate and interval precision in R 4.7 while retaining strict checks
+  against the running R version and the frozen p-value.
+
 * Every classed condition the package raises now inherits from
   `infercalcR_error`, as the conditions of the diagnostic and exact-test
   functions already did, so `tryCatch(..., infercalcR_error = )` catches all of

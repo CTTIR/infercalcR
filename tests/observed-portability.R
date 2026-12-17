@@ -53,3 +53,17 @@ reject(.port_native(n,ordinal,id,f[[id]]$arguments))
 n<-ordinal;attr(n$coefficient_table,'unexpected')<-TRUE
 reject(.port_native(n,ordinal,id,f[[id]]$arguments))
 cat('PASS ordinal propagated Wald p roundoff and strict primitive rejection\n')
+
+# Only runtime-verified Fisher estimates and intervals may differ from the
+# stored fixture; deliberate changes to either, or to the p-value, still fail.
+id<-'fisher_exact_2x2';args<-f[[id]]$arguments
+n<-f[[id]]$expected
+reference<-stats::fisher.test(args$table,alternative=n$alternative,conf.level=n$confidence_level)
+n$conditional_odds_ratio<-unname(reference$estimate)
+n$confidence_interval<-as.numeric(reference$conf.int)
+.port_native(n,f[[id]]$expected,id,args)
+for(field in c('conditional_odds_ratio','confidence_interval','p_value')){
+ changed<-n;changed[[field]]<-changed[[field]]+1e-5
+ reject(.port_native(changed,f[[id]]$expected,id,args))
+}
+cat('PASS runtime Fisher precision and deliberate result-change rejection\n')
