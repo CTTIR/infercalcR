@@ -38,12 +38,12 @@ library(infercalcR)
 ```
 
 A binary classifier, such as a diagnostic test or a risk score with a cutoff,
-sorts units into alerts and non-alerts. Compared with the true class, this gives
-four counts: true positives (TP), false negatives (FN), false positives (FP) and
-true negatives (TN). infercalcR calculates the usual accuracy metrics from these
-counts, keeps track of their denominators and reports an explicit status when a
-metric is undefined. With scored observations it also evaluates cutoffs, ROC
-summaries and cutoff selection.
+classifies units as alerts or non-alerts. Compared with the true class, this
+gives four counts: true positives (TP), false negatives (FN), false positives
+(FP) and true negatives (TN). infercalcR calculates the usual accuracy metrics
+from these counts, keeps track of their denominators and reports an explicit
+status when a metric is undefined. With scored observations it also evaluates
+cutoffs, ROC summaries and cutoff selection.
 
 All data in this tutorial are synthetic. Calculations from counts need only base
 R. Specifications built from scored observations record a canonical fingerprint
@@ -95,10 +95,10 @@ dictionary[dictionary$id %in% c("tpr", "ppv", "lr_pos"),
 ## Prevalence and predictive values
 
 Sensitivity and specificity describe the test within each class. Predictive
-values also depend on how common events are. If sensitivity and specificity
-carry over unchanged to another setting, Bayes' theorem gives the predictive
-values at an assumed prevalence. These are scenario values, not new
-observations.
+values also depend on how common events are. For an assumed prevalence, the
+predictive values can be derived using Bayes' theorem provided that
+sensitivity and specificity remain unchanged in the new setting. These are
+scenario values, not new observations.
 
 ```{r prevalence}
 tpr <- 40 / 50
@@ -156,7 +156,7 @@ c(tuning = mean(tuning$event), evaluation = mean(evaluation$event))
 A specification names the truth column, the positive class, the score column,
 the score direction and the comparison at the cutoff. None of these are
 guessed. It also records where the data come from relative to the cutoff and
-how the units were sampled. Here the cutoff 0.5 is fixed in advance.
+how the units were sampled. The cutoff of 0.5 is specified in advance.
 
 ```{r specification, eval = has_fingerprints}
 marker_spec <- function(data, split) {
@@ -204,7 +204,7 @@ points(point$value[point$metric_id == "fpr"],
 ## Select a cutoff, then evaluate it on new data
 
 `select_cutoff()` searches all distinct decision sets for the cutoff that
-optimises a declared objective. Here the objective is Youden's J.
+optimises a declared objective. The objective in this example is Youden's J.
 
 ```{r select, eval = has_fingerprints}
 selected <- select_cutoff(tuning_spec, "max_youden")

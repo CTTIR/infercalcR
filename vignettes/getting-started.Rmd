@@ -37,18 +37,18 @@ knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
 library(infercalcR)
 ```
 
-infercalcR carries out statistical procedures that the analyst names in
-advance. It never chooses a test from the data, for example after a normality
-pretest. Every procedure returns the same kind of object: a table of finalised
-rows (estimates, intervals, p-values, counts and a status), a list of metadata
-(method identity, settings, population and provenance) and a method-specific
-payload.
+In infercalcR, the statistical procedures to be applied are specified in
+advance by the analyst. It never chooses a test from the data, for example
+after a normality pretest. Every procedure returns the same kind of object: a
+table of finalised rows (estimates, intervals, p-values, counts and a status),
+a list of metadata (method identity, settings, population and provenance) and
+a method-specific payload.
 
-This tutorial follows that workflow on a small synthetic data set: describe the
-data, specify a method, compute it and read the result. It then converts results
-produced by base R and adjusts a declared family of p-values. The code runs
-offline and, apart from one optional chunk, needs only the packages that ship
-with R.
+The workflow is illustrated using a small synthetic data set. The data are
+described, the method specified and the result calculated and interpreted. It
+then converts results produced by base R and adjusts a declared family of
+p-values. The code runs offline and, apart from one optional chunk, needs only
+the packages that ship with R.
 
 ## Synthetic data
 
@@ -72,8 +72,9 @@ head(trial)
 ## Describe the data
 
 `describe_data()` summarises variables, optionally within groups. It computes
-no hypothesis tests. Continuous variables get the mean, standard deviation,
-median, quartiles and range; categorical variables get counts and proportions.
+no hypothesis tests. Continuous variables are summarised by the mean, standard
+deviation, median, quartiles and range. Counts and proportions are reported
+for categorical variables.
 
 ```{r describe}
 desc <- describe_data(
@@ -177,12 +178,13 @@ rows[, c("statistic", "df", "p.value", "p.adjusted", "p.reported",
 
 The `estimand` names the quantity, including its direction: here the mean of
 `x` (treatment) minus the mean of `y` (control). The interval columns record
-the level, the method and the scale. `p.value` is the raw p-value, `p.adjusted`
-stays empty until a multiplicity adjustment is requested, and `p.reported` is
-the value meant for display. Check `status` before using an estimate: besides
-`"ok"`, a row can be `"undefined"`, `"not_applicable"`, `"unsupported"`,
-`"invalid_input"`, `"numerical_failure"`, `"infeasible"`, `"reference_pending"`
-or `"unresolved"`, with an explanation in `reason`.
+the level, the method and the scale. The raw p-value is stored in `p.value`.
+The field `p.adjusted` remains empty until a multiplicity adjustment is
+requested. The value intended for display is stored in `p.reported`. Check
+`status` before using an estimate: besides `"ok"`, a row can be `"undefined"`,
+`"not_applicable"`, `"unsupported"`, `"invalid_input"`, `"numerical_failure"`,
+`"infeasible"`, `"reference_pending"` or `"unresolved"`, with an explanation
+in `reason`.
 
 `result_metadata()` records how the result came about.
 

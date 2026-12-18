@@ -37,18 +37,18 @@ knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
 library(infercalcR)
 ```
 
-Two independent groups of fixed size, each with a binary outcome, give a
-two-by-two table. Fisher's exact test conditions on both margins of that table.
-Boschloo's unconditional test (Boschloo, 1970) uses Fisher's p-value only to
-order the possible tables. Its p-value is the largest probability, over all
-values of the common event probability under the null hypothesis, of a table at
-least as extreme as the observed one. With the same sidedness convention,
-Boschloo's p-value never exceeds Fisher's.
+For two independent groups of fixed size, the binary outcomes can be
+summarised in a two-by-two table. Fisher's exact test conditions on both
+margins of that table. Boschloo's unconditional test (Boschloo, 1970) uses
+Fisher's p-value only to order the possible tables. Its p-value is the largest
+probability, over all values of the common event probability under the null
+hypothesis, of a table at least as extreme as the observed one. With the same
+sidedness convention, Boschloo's p-value never exceeds Fisher's.
 
-This tutorial computes Boschloo's test with infercalcR, compares it with
-Fisher's test and looks at the rejection region of a design. The calculations
-use only base R. One section uses the optional package digest and is evaluated
-only when it is installed.
+Boschloo's test is calculated with infercalcR and compared with Fisher's test.
+The rejection region of the design is then examined. The calculations use only
+base R. One section uses the optional package digest and is evaluated only
+when it is installed.
 
 ```{r optional-packages}
 has_digest <- requireNamespace("digest", quietly = TRUE)
@@ -115,7 +115,8 @@ boschloo$payload$native$fisher_p_value
 ```
 
 The last value is Fisher's two-sided p-value for the same table, kept for
-comparison. Boschloo's p-value is smaller here.
+comparison. In this example, the smaller p-value is obtained with Boschloo's
+test.
 
 ## The same test through a method specification
 
@@ -198,9 +199,10 @@ For this design, every table rejected by Fisher's test is also rejected by
 Boschloo's test. The additional tables bring the attained size closer to the
 nominal 5 % and increase the power.
 
-`boschloo_plotdata_lattice()` returns one row per possible table of the design,
-with its Boschloo p-value and whether it is in the rejection region. The
-observed table can be marked.
+`boschloo_plotdata_lattice()` returns one row for each possible table under
+the specified design. Each row gives the Boschloo p-value and indicates
+whether the table lies within the rejection region. The observed table can be
+marked.
 
 ```{r lattice, fig.width = 5, fig.height = 5, fig.alt = "Grid of all 169 possible tables for 12 units per group. Filled squares mark tables in the Boschloo rejection region at the 5 % level; the observed table with 2 and 8 events is circled."}
 lattice <- boschloo_plotdata_lattice(12, 12, alpha = 0.05, variant = "minlike",
